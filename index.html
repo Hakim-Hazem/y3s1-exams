@@ -41,7 +41,7 @@ html[data-theme=dark]{
 html{font-size:17px;-webkit-text-size-adjust:100%}
 html[data-fs="-1"]{font-size:15.5px} html[data-fs="1"]{font-size:18.5px} html[data-fs="2"]{font-size:20px} html[data-fs="3"]{font-size:22px}
 /* عرض عمود القراءة: الافتراضي ≈ 80 حرفاً في السطر (حد WCAG 1.4.8) */
-html{--read:37rem;--lh:1.9} html[data-cw="-1"]{--read:32rem} html[data-cw="1"]{--read:56rem}
+html{--read:60rem;--lh:1.85} html[data-cw="-1"]{--read:40rem} html[data-cw="1"]{--read:80rem}
 html[data-lh="-1"]{--lh:1.65} html[data-lh="1"]{--lh:2.2}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.85;min-height:100vh}
 button,input{font:inherit;color:inherit}
@@ -84,7 +84,7 @@ code{font-family:var(--mono);font-size:.86em;white-space:nowrap;background:var(-
 body.drag{user-select:none;cursor:col-resize}
 html[data-side="0"] .grip{display:none}
 main{flex:1;min-width:0;padding:26px clamp(14px,3.2vw,44px) 80px;container-type:inline-size}
-.page{max-width:980px;margin:0 auto}
+.page{max-width:1280px;margin:0 auto}
 .side h6{margin:16px 10px 6px;font-size:.72rem;color:var(--muted);font-weight:400;letter-spacing:.02em}
 .nav{display:flex;align-items:center;gap:10px;width:100%;text-align:start;padding:8px 10px;border-radius:11px;border:1px solid transparent}
 .nav:hover{background:var(--paper2)}
@@ -218,7 +218,7 @@ html[data-theme=dark] .btn.pri{background:var(--gold);color:#14213d}
 .rprog i{display:block;height:100%;width:0;background:#e2c57e}
 .content{padding:26px clamp(16px,3vw,32px);font-size:1.1rem;line-height:var(--lh)}
 .content>:first-child{margin-top:0}
-.content h2{font-size:1.4rem;margin:46px 0 14px;padding-bottom:7px;border-bottom:1px solid var(--line);position:relative;scroll-margin-top:80px}
+.content h2{font-size:1.4rem;margin:32px 0 12px;padding-bottom:7px;border-bottom:1px solid var(--line);position:relative;scroll-margin-top:80px}
 .content h2::after{content:"";position:absolute;bottom:-2px;right:0;width:64px;height:3px;background:var(--c);border-radius:3px}
 .content h3{font-size:1.16rem;margin:30px 0 8px;scroll-margin-top:80px;color:var(--c)}
 .content p{margin:.85em 0}
@@ -238,7 +238,7 @@ html[data-theme=dark] .btn.pri{background:var(--gold);color:#14213d}
 .mdisp{scrollbar-width:thin} .mdisp.more{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 44px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 44px),transparent)}
 @media print{.mdisp.more{-webkit-mask-image:none;mask-image:none}}
 .katex.wide{display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;padding:4px 0;vertical-align:middle;scrollbar-width:thin}
-.box{margin:22px 0;padding:14px 18px;border:1px solid var(--line);border-inline-start:4px solid var(--k,var(--gold));border-radius:12px;background:var(--paper2)}
+.box{margin:16px 0;padding:14px 18px;border:1px solid var(--line);border-inline-start:4px solid var(--k,var(--gold));border-radius:12px;background:var(--paper2)}
 .box::before{display:block;font-weight:700;font-size:.82rem;color:var(--k,var(--gold));margin-bottom:4px}
 .box>:last-child{margin-bottom:0} .box>:first-child{margin-top:0}
 .box.def{--k:#2f6fb3} .box.def::before{content:"تعريف"} .box.def[data-t]::before{content:"تعريف: " attr(data-t)}
@@ -491,7 +491,8 @@ function save(){ try { localStorage.setItem(KEY, JSON.stringify(st)); } catch(e)
 
 /* ---------- helpers ---------- */
 function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
-function rich(s){ return esc(s).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\n/g, '<br>'); }
+/* يسمح بعلامات code و b و span dir=ltr فقط، وبقية العلامات تظهر نصاً */
+function rich(s){ return esc(s).replace(/&lt;(\/?(?:code|b))&gt;/g, '<$1>').replace(/&lt;span dir=&quot;ltr&quot;&gt;([\s\S]*?)&lt;\/span&gt;/g, '<span dir="ltr">$1</span>').replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\n/g, '<br>'); }
 function num(n){ return '<span class="num">' + n + '</span>'; }
 function pd(iso){ var p = iso.split('-'); return new Date(+p[0], +p[1]-1, +p[2]); }
 function iso(d){ return d.getFullYear() + '-' + ('0'+(d.getMonth()+1)).slice(-2) + '-' + ('0'+d.getDate()).slice(-2); }
