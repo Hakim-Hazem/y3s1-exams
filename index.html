@@ -8,7 +8,7 @@
 <link rel="icon" href="favicon-48.png" sizes="48x48" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#1e3a5f">
+<meta name="theme-color" content="#0b323c">
 <meta name="apple-mobile-web-app-title" content="الامتحانات">
 <meta name="claude:search" content="منصة مراجعة لامتحانات السنة الثالثة هندسة، الفصل الأول: دروس مبسطة واختبارات اختيار من متعدد وبطاقات مراجعة وبرنامج المذاكرات والامتحانات العملية لكل مادة. Exam study hub with lessons, quizzes, flash cards and an exam timetable, in Arabic.">
 <link rel="preload" href="a/qomra-regular.woff2?v=6314c67a" as="font" type="font/woff2" crossorigin>
@@ -25,17 +25,17 @@
 </style>
 <style>
 :root{
-  --bg:#f4f0e6; --paper:#fffdf8; --paper2:#faf6ec; --ink:#16223f; --muted:#667085; --line:#e2dac8;
-  --gold:#a47e35; --gold-soft:#f1e7cf; --navy:#14213d; --ok:#1f8a5b; --bad:#c0392b;
-  --shadow:0 1px 2px rgba(20,33,61,.06),0 8px 24px rgba(20,33,61,.06);
-  --c:#a47e35; --side:292px; --r:14px;
+  --bg:#edf2f3; --paper:#ffffff; --paper2:#f3f7f8; --ink:#14272e; --muted:#566a73; --line:#d3dee1;
+  --gold:#0c6f7c; --gold-soft:#e0f0f1; --navy:#0b323c; --ok:#1b7f52; --bad:#b93a2c;
+  --shadow:none;
+  --c:#0c6f7c; --side:292px; --r:8px;
   --font:"Qomra","Plex",system-ui,"Noto Sans Arabic",sans-serif;
   --mono:"DejaVu Sans Mono","Cascadia Mono",Consolas,"Liberation Mono",monospace;
 }
 html[data-theme=dark]{
-  --bg:#0a1220; --paper:#111b30; --paper2:#16223b; --ink:#e9e6dc; --muted:#93a0ba; --line:#24345a;
-  --gold:#d6b56c; --gold-soft:#2a2a2c; --navy:#070d19; --ok:#4cc38a; --bad:#f0776a;
-  --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.28);
+  --bg:#0b1a1f; --paper:#11252c; --paper2:#183038; --ink:#e4edee; --muted:#9bb0b7; --line:#2a454e;
+  --gold:#63c5cc; --gold-soft:#173a41; --navy:#071418; --ok:#4cc38a; --bad:#f0877a;
+  --shadow:none;
 }
 *{box-sizing:border-box}
 html{font-size:17px;-webkit-text-size-adjust:100%}
@@ -241,14 +241,14 @@ html[data-theme=dark] .btn.pri{background:var(--gold);color:#14213d}
 .box{margin:22px 0;padding:14px 18px;border:1px solid var(--line);border-inline-start:4px solid var(--k,var(--gold));border-radius:12px;background:var(--paper2)}
 .box::before{display:block;font-weight:700;font-size:.82rem;color:var(--k,var(--gold));margin-bottom:4px}
 .box>:last-child{margin-bottom:0} .box>:first-child{margin-top:0}
-.box.def{--k:#2f6fb3} .box.def::before{content:"تعريف"} .box.def[data-t]::before{content:"تعريف — " attr(data-t)}
-.box.law{--k:var(--gold);background:var(--gold-soft)} .box.law::before{content:"قانون"} .box.law[data-t]::before{content:"قانون — " attr(data-t)}
-.box.note{--k:#17897b} .box.note::before{content:"ملاحظة"} .box.note[data-t]::before{content:"ملاحظة — " attr(data-t)}
-.box.warn{--k:#c0392b} .box.warn::before{content:"انتبه"} .box.warn[data-t]::before{content:"انتبه — " attr(data-t)}
-.box.tip{--k:#7c55b8} .box.tip::before{content:"نصيحة امتحانية"} .box.tip[data-t]::before{content:"نصيحة امتحانية — " attr(data-t)}
-.box.ex{--k:var(--c);background:var(--paper)} .box.ex::before{content:"مثال"} .box.ex[data-t]::before{content:"مثال — " attr(data-t)}
-.box.task{--k:var(--c);background:var(--paper)} .box.task::before{content:"مسألة"} .box.task[data-t]::before{content:"مسألة — " attr(data-t)}
-.box.lab{--k:#cf5a1c;background:var(--paper)} .box.lab::before{content:"تجربة"} .box.lab[data-t]::before{content:"تجربة — " attr(data-t)}
+.box.def{--k:#2f6fb3} .box.def::before{content:"تعريف"} .box.def[data-t]::before{content:"تعريف: " attr(data-t)}
+.box.law{--k:var(--gold);background:var(--gold-soft)} .box.law::before{content:"قانون"} .box.law[data-t]::before{content:"قانون: " attr(data-t)}
+.box.note{--k:#17897b} .box.note::before{content:"ملاحظة"} .box.note[data-t]::before{content:"ملاحظة: " attr(data-t)}
+.box.warn{--k:#c0392b} .box.warn::before{content:"انتبه"} .box.warn[data-t]::before{content:"انتبه: " attr(data-t)}
+.box.tip{--k:#7c55b8} .box.tip::before{content:"نصيحة امتحانية"} .box.tip[data-t]::before{content:"نصيحة امتحانية: " attr(data-t)}
+.box.ex{--k:var(--c);background:var(--paper)} .box.ex::before{content:"مثال"} .box.ex[data-t]::before{content:"مثال: " attr(data-t)}
+.box.task{--k:var(--c);background:var(--paper)} .box.task::before{content:"مسألة"} .box.task[data-t]::before{content:"مسألة: " attr(data-t)}
+.box.lab{--k:#cf5a1c;background:var(--paper)} .box.lab::before{content:"تجربة"} .box.lab[data-t]::before{content:"تجربة: " attr(data-t)}
 html[data-theme=dark] .box.def{--k:#7fb0e6} html[data-theme=dark] .box.note{--k:#56c2b2} html[data-theme=dark] .box.tip{--k:#b497e6}
 details.sol{margin:12px 0;border:1px dashed var(--line);border-radius:10px;background:var(--paper)}
 details.sol>summary{cursor:pointer;padding:7px 14px;font-weight:700;font-size:.9rem;color:var(--ok);list-style:none}
@@ -365,7 +365,83 @@ mark{background:#f6df9a;color:#14213d;border-radius:3px;padding:0 2px}
 .nm .f{display:flex;justify-content:flex-end;margin-top:18px}
 .upbar{position:fixed;top:0;left:0;right:0;z-index:70;display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;padding:10px 14px;background:var(--gold);color:#14213d;font-weight:700}
 .upbar .btn{padding:4px 14px}
-.news{padding:4px 20px 16px}
+
+/* ---------- التصميم الجديد ---------- */
+.top{border-bottom:0}
+.brand small,.hero .unit{color:#b5d3d7}
+.chip-next{border-color:#5fa9b2;color:#e3f3f4}
+.search input:focus{border-color:#8fd3da}
+.rprog i{background:#63c5cc}
+.card{border-radius:var(--r)}
+.btn{border-radius:8px}
+.btn.pri{background:var(--gold);border-color:var(--gold);color:#fff}
+html[data-theme=dark] .btn.pri{color:#071418}
+.upbar{color:#fff} .upbar .btn{color:var(--ink)}
+html[data-theme=dark] .upbar{color:#071418}
+.sec-title{font-size:1.3rem;margin:44px 0 12px}
+.sec-title::before,.sec-title::after{content:none}
+.kb.practical{background:var(--navy);border-color:var(--navy);color:#fff}
+.shead,.fc{border-top-width:1px}
+.shead .mark.lg{border-radius:10px}
+.resume{border-inline-start-width:1px}
+html[data-theme=dark] .nav,html[data-theme=dark] .content h3,html[data-theme=dark] .sub-items summary,html[data-theme=dark] .badge.c,html[data-theme=dark] .vcard .vt small{--c2:color-mix(in srgb,var(--c) 55%,#fff)}
+html[data-theme=dark] .content h3,html[data-theme=dark] .sub-items summary,html[data-theme=dark] .badge.c,html[data-theme=dark] .vcard .vt small{color:var(--c2)}
+
+/* الامتحان القادم */
+.next{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:20px 48px;align-items:end;padding-top:6px}
+.next h1{font-size:clamp(2rem,6.2cqw,3.3rem);line-height:1.25;text-wrap:balance}
+.next .when{margin:8px 0 0;font-size:1.08rem}
+.next ul{margin:14px 0 0;padding-inline-start:20px;color:var(--muted);font-size:.95rem;max-width:60ch}
+.next .acts{margin-top:20px}
+.next .btn{padding:11px 22px;font-size:1rem}
+.cont{display:block;width:100%;text-align:start;padding:14px 0 12px;border-top:2px solid var(--c)}
+.cont small{display:block;color:var(--muted);font-size:.84rem}
+.cont b{display:block;line-height:1.6} .cont:hover b{text-decoration:underline;text-underline-offset:5px}
+.tot2{border-top:1px solid var(--line);padding-top:10px;font-size:.84rem;color:var(--muted)}
+.tot2 div:first-child{display:flex;justify-content:space-between;margin-bottom:6px}
+
+/* البرنامج إشارةً رقمية على محور الزمن: كل امتحان نبضة */
+.sig{display:flex;overflow-x:auto;scrollbar-width:thin;padding-bottom:4px}
+.dy{flex:1 0 94px;min-width:0;display:flex;flex-direction:column}
+.dy .w{height:82px;border:0 solid var(--muted);border-bottom-width:2.5px;display:block;width:100%;text-align:center}
+.dy.ex1 .w{height:82px;border:2.5px solid var(--c);border-bottom:0;background:color-mix(in srgb,var(--c) 13%,transparent);padding:10px 6px 0;line-height:1.45}
+.dy.ex1 .w b{display:block;font-size:.98rem} .dy.ex1 .w small{display:block;font-size:.76rem}
+.dy.ex1 .w:hover{background:color-mix(in srgb,var(--c) 24%,transparent)}
+.dy.over .w{opacity:.55}
+.dy .dt{padding:9px 6px 0;font-size:.86rem;text-align:center;color:var(--muted)}
+.dy.now .dt{color:var(--ink);font-weight:700}
+.dy .st{padding:2px 6px 0;font-size:.82rem;text-align:center;line-height:1.55}
+.old{margin-top:16px;color:var(--muted);font-size:.9rem} .old summary{cursor:pointer;width:max-content;max-width:100%}
+.old ul{margin:6px 0 0;padding-inline-start:20px}
+
+/* المواد: صف لكل مادة */
+.subs{border-top:1px solid var(--line)}
+.sr{display:grid;grid-template-columns:44px minmax(0,1.5fr) minmax(0,1.3fr) 170px;gap:16px;align-items:center;width:100%;text-align:start;padding:13px 8px;border-bottom:1px solid var(--line)}
+.sr:hover{background:var(--paper)}
+.sr .mark{width:44px;height:44px;border-radius:8px;font-size:1.05rem}
+.sr b{display:block;font-size:1.1rem;line-height:1.5} .sr small{display:block;color:var(--muted);font-size:.84rem;line-height:1.5}
+.sr .pg{font-size:.82rem;color:var(--muted)} .sr .pg .bar{margin-top:5px}
+.news{padding:0;border:0;background:none;max-width:70ch} .news .chg b:first-child{margin-top:0}
+
+@media (max-width:980px){.next{grid-template-columns:1fr;align-items:start}}
+@media (max-width:640px){
+  .next .acts .btn{flex:1;text-align:center;padding-inline:10px}
+  .sig{display:block;overflow:visible}
+  .dy{display:grid;grid-template-columns:22px 92px minmax(0,1fr);column-gap:10px;min-height:46px;align-items:center}
+  .dy .tr{align-self:stretch;border:0 solid var(--muted);border-inline-start-width:2.5px}
+  .dy.ex1 .tr{border:2.5px solid var(--c);border-inline-start:0;background:color-mix(in srgb,var(--c) 13%,transparent)}
+  .dy .dt{grid-column:2;grid-row:1;padding:0;text-align:start}
+  .dy .bd{grid-column:3;grid-row:1;padding:7px 0}
+  .dy .w,.dy.ex1 .w{height:auto;border:0;background:none;padding:0;text-align:start;min-height:0}
+  .dy:not(.ex1) .w{display:none}
+  .dy.ex1 .w b{font-size:1.08rem} .dy.ex1 .w small{font-size:.82rem}
+  .dy .st{padding:0;text-align:start}
+  .sr{grid-template-columns:44px minmax(0,1fr) 84px;gap:12px;padding-inline:0} .sr .dtx{grid-column:2;grid-row:2;margin-top:-12px} .sr .pg{grid-column:3;grid-row:1 / span 2}
+  .sr .pg .q{display:none}
+}
+html[data-theme=dark] .box.warn{--k:#f0877a}
+@media (min-width:641px){.dy .tr{display:none} .dy .bd{display:contents} .dy .dt{order:1} .dy .st{order:2}}
+.tot2 .bar i{background:var(--gold)}
 </style>
 </head>
 <body>
@@ -375,7 +451,7 @@ mark{background:#f6df9a;color:#14213d;border-radius:3px;padding:0 2px}
     <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGNpcmNsZSBjeD0iMzIiIGN5PSIzMiIgcj0iMzEiIGZpbGw9IiMxZTNhNWYiLz48cGF0aCBkPSJNMTQgMjBjNy0zIDEzLTMgMTggMSA1LTQgMTEtNCAxOC0xdjI1Yy03LTMtMTMtMy0xOCAxLTUtNC0xMS00LTE4LTF6IiBmaWxsPSJub25lIiBzdHJva2U9IiNmNWM5NmIiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik0zMiAyMXYyNSIgc3Ryb2tlPSIjZjVjOTZiIiBzdHJva2Utd2lkdGg9IjMiLz48L3N2Zz4K" alt="">
     <span style="text-align:start"><b id="siteTitle"></b><small id="siteSub"></small></span>
   </button>
-  <div class="search"><input id="q" type="search" placeholder="ابحث في كل المواد…  ( / )" autocomplete="off" aria-label="بحث"></div>
+  <div class="search"><input id="q" type="search" placeholder="ابحث" autocomplete="off" aria-label="بحث"></div>
   <span class="chip-next" id="chipNext"></span>
   <button class="tb" id="fsBtn" data-act="rp" aria-controls="rp" aria-expanded="false" aria-label="إعدادات القراءة" title="إعدادات القراءة" style="font:600 1rem Plex,sans-serif">Aa</button>
   <button class="tb" id="themeBtn" data-act="theme" aria-label="الوضع الليلي" title="الوضع الليلي / النهاري"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
@@ -431,7 +507,8 @@ function exams(){
   S.forEach(function(s){ (s.exams || []).forEach(function(e){ a.push({s:s, date:e.date, label:e.label, type:e.type, kind:e.kind || 'practical', left:daysTo(e.date)}); }); });
   return a.sort(function(x,y){ return x.date < y.date ? -1 : x.date > y.date ? 1 : 0; });
 }
-function nextExam(){ return exams().filter(function(e){ return e.left >= 0; })[0]; }
+function isOver(e){ return e.left < 0 || (e.left === 0 && new Date().getHours() >= 14); }
+function nextExam(){ return exams().filter(function(e){ return !isOver(e); })[0]; }
 function prog(s){
   var n = s.items.length, d = s.items.filter(function(i){ return st.done[s.id + '/' + i.id]; }).length;
   return {n:n, d:d, p: n ? Math.round(100*d/n) : 0};
@@ -510,7 +587,7 @@ function renderChip(){
 }
 var gOpen = {};
 function renderSide(){
-  var h = '<button class="nav' + (V.v === 'home' ? ' on' : '') + '" data-act="home" style="--c:var(--gold)"><span class="mark" style="background:var(--navy);border:1px solid var(--gold);color:#f1dfae">⌂</span><span class="t"><b>الرئيسية</b><small>البرنامج والخطة</small></span></button>';
+  var h = '<button class="nav' + (V.v === 'home' ? ' on' : '') + '" data-act="home" style="--c:var(--gold)"><span class="mark" style="background:var(--navy);border:1px solid var(--gold);color:#fff">⌂</span><span class="t"><b>الرئيسية</b><small>البرنامج والخطة</small></span></button>';
   h += '<h6>المواد بترتيب الامتحانات</h6>';
   S.forEach(function(s){
     var p = prog(s), on = V.sid === s.id, e = (s.exams||[]).filter(function(x){ return daysTo(x.date) >= 0; })[0] || (s.exams||[]).slice(-1)[0];
@@ -575,64 +652,52 @@ function checkUpdate(){
 }
 
 function vHome(){
-  var ex = exams(), nx = nextExam(), tn = 0, td = 0;
+  var ex = exams(), nx = nextExam(), tn = 0, td = 0, h = '';
   S.forEach(function(s){ var p = prog(s); tn += p.n; td += p.d; });
-  var d = new Date(), h = '';
-  h += '<section class="hero"><div class="row">';
-  if (nx) {
-    h += '<div class="cd"><div class="big">' + nx.left + '</div><div class="unit">' + (nx.left === 0 ? 'الموعد اليوم' : 'يوماً على أقرب موعد') + '</div></div>' +
-         '<div><span class="kb ' + nx.kind + '">' + EK[nx.kind] + '</span><h1>' + esc(nx.s.name) + ' — ' + esc(nx.label) + '</h1><p>' + fdate(nx.date) + ' · ' + esc(nx.type) + '</p>' +
-         '<p>اليوم ' + WD[d.getDay()] + ' ' + num(d.getDate()) + ' ' + MO[d.getMonth()] + ' ' + num(d.getFullYear()) + '</p></div>';
-  } else h += '<div><h1>انتهت الامتحانات</h1><p>بالتوفيق في النتائج.</p></div>';
-  h += '<div class="tot"><div style="display:flex;justify-content:space-between;font-size:.8rem;margin-bottom:6px"><span>الإنجاز الكلي</span><span>' + num(td + ' / ' + tn) + '</span></div><div class="bar"><i style="width:' + (tn ? 100*td/tn : 0) + '%"></i></div></div>';
-  h += '</div></section>';
-
   var ls = st.last && byId[st.last.sid], li = ls && ls.items.filter(function(i){ return i.id === st.last.iid; })[0];
-  if (li) h += '<button class="card resume" data-act="item" data-sid="' + ls.id + '" data-iid="' + esc(li.id) + '" style="--c:' + ls.color + '"><span><small>تابع من حيث توقفت · ' + esc(ls.name) + '</small><b>' + esc(li.title) + '</b></span><span class="btn" style="flex:none">متابعة ←</span></button>';
+  h += '<section class="next"' + (nx ? ' style="--c:' + nx.s.color + '"' : '') + '><div>';
+  if (nx) {
+    h += '<h1>' + leftTxt(nx.left) + ': ' + esc(nx.s.name) + '</h1>' +
+      '<p class="when"><span class="kb ' + nx.kind + '">' + EK[nx.kind] + '</span> ' + fdate(nx.date) + '، ' + esc(nx.type) + '</p>' +
+      '<ul>' + nx.s.format.map(function(f){ return '<li>' + esc(f) + '</li>'; }).join('') + '</ul>' +
+      '<div class="acts"><button class="btn pri" data-act="subject" data-sid="' + nx.s.id + '">ادرس ' + esc(nx.s.name) + '</button>' +
+      (allQuiz(nx.s).length ? '<button class="btn" data-act="quiz" data-sid="' + nx.s.id + '">اختبار شامل</button>' : '') + '</div>';
+  } else h += '<h1>انتهت الامتحانات</h1><p class="when">بالتوفيق في النتائج.</p>';
+  h += '</div><div>';
+  if (li) h += '<button class="cont" data-act="item" data-sid="' + ls.id + '" data-iid="' + esc(li.id) + '" style="--c:' + ls.color + '"><small>تابع من حيث توقفت في ' + esc(ls.name) + '</small><b>' + esc(li.title) + '</b></button>';
+  h += '<div class="tot2"><div><span>أنجزت من كل المواد</span>' + num(td + ' / ' + tn) + '</div><div class="bar"><i style="width:' + (tn ? 100*td/tn : 0) + '%"></i></div></div></div></section>';
 
-  [['quiz','المذاكرات'],['practical','الامتحانات العملية']].forEach(function(g){
-    var list = ex.filter(function(e){ return e.kind === g[0]; });
-    if (!list.length) return;
-    h += '<h2 class="sec-title">' + g[1] + ' <span class="badge">' + num(list.length) + '</span></h2><div class="tl">';
-    list.forEach(function(e){
-      h += '<button class="card ex ' + e.kind + (e.left < 0 ? ' past' : '') + (e === nx ? ' next' : '') + '" data-act="subject" data-sid="' + e.s.id + '" style="--c:' + e.s.color + '">' +
-        '<span class="left">' + leftTxt(e.left) + '</span><span class="d">' + fdate(e.date) + '</span><b>' + esc(e.s.name) + '</b>' +
-        '<span class="kb ' + e.kind + '">' + EK[e.kind] + '</span> <span class="badge c">' + esc(e.label) + '</span></button>';
-    });
-    h += '</div>';
-  });
-  h += '<div class="legend"><span class="kb quiz">مذاكرة</span> موعد أصغر على جزء محدد من المادة <span class="kb practical">امتحان عملي</span> الامتحان العملي للمادة</div>';
+  if (nx) h += '<h2 class="sec-title">البرنامج حتى آخر امتحان</h2>' + planHtml(ex);
+  var old = ex.filter(isOver);
+  if (old.length) h += '<details class="old"><summary>مواعيد انتهت (' + num(old.length) + ')</summary><ul>' + old.map(function(e){
+    return '<li>' + EK[e.kind] + ' ' + esc(e.s.name) + '، ' + fdate(e.date) + '</li>'; }).join('') + '</ul></details>';
 
-  if (CH.length) h += '<h2 class="sec-title">آخر التحديثات</h2><div class="card news">' + chgHtml(CH.slice(0, 4)) + '</div>';
-
-  h += '<h2 class="sec-title">خطة الأيام حتى آخر موعد</h2>' + planHtml(ex);
-
-  h += '<h2 class="sec-title">المواد وصيغة كل امتحان</h2><div class="grid">';
+  h += '<h2 class="sec-title">المواد</h2><div class="subs">';
   S.forEach(function(s){
-    var p = prog(s), nq = allQuiz(s).length;
-    h += '<button class="card sc" data-act="subject" data-sid="' + s.id + '" style="--c:' + s.color + '"><span class="h"><span class="mark lg">' + esc(s.mark) + '</span><span><b>' + esc(s.name) + '</b><small>' + esc(s.long) + '</small></span></span>' +
-      '<ul>' + s.format.map(function(f){ return '<li>' + esc(f) + '</li>'; }).join('') + '</ul>' +
-      '<span class="bar"><i style="width:' + p.p + '%"></i></span>' +
-      '<span class="f"><span>' + (p.n ? num(p.d + ' / ' + p.n) + ' بند منجز' : 'بانتظار المواد') + '</span><span>' + (nq ? num(nq) + ' سؤال' : '') + '</span></span></button>';
+    var p = prog(s), nq = allQuiz(s).length, e = ex.filter(function(x){ return x.s === s && !isOver(x); })[0];
+    h += '<button class="sr" data-act="subject" data-sid="' + s.id + '" style="--c:' + s.color + '"><span class="mark">' + esc(s.mark) + '</span>' +
+      '<span><b>' + esc(s.name) + '</b><small>' + esc(s.long) + '</small></span>' +
+      '<small class="dtx">' + (e ? EK[e.kind] + ' ' + leftTxt(e.left) + '، ' + fdate(e.date) : 'انتهت مواعيدها') + '</small>' +
+      '<span class="pg">' + (p.n ? num(p.d + ' / ' + p.n) + ' منجز' + (nq ? '<span class="q">، ' + num(nq) + ' سؤال</span>' : '') + '<span class="bar" style="display:block"><i style="width:' + p.p + '%"></i></span>' : 'بانتظار الدروس') + '</span></button>';
   });
   h += '</div>';
+
+  if (CH.length) h += '<h2 class="sec-title">آخر التحديثات</h2><div class="news">' + chgHtml(CH.slice(0, 1)) +
+    (CH.length > 1 ? '<details class="old"><summary>تحديثات أقدم</summary>' + chgHtml(CH.slice(1, 4)) + '</details>' : '') + '</div>';
   page.innerHTML = h;
 }
 function planHtml(ex){
-  if (!ex.length) return '';
-  var t = today(), last = pd(ex[ex.length-1].date), h = '<div class="plan">', guard = 0;
-  var d = new Date(Math.min(t, pd(ex[0].date)));
-  if (t > last) return '<div class="empty">انتهت فترة الامتحانات.</div>';
-  d = new Date(t);
+  var t = today(), last = pd(ex[ex.length-1].date), h = '<div class="sig">', d = new Date(t), guard = 0;
   for (; d <= last && guard < 60; d.setDate(d.getDate()+1), guard++) {
-    var k = iso(d), tags = '';
-    ex.filter(function(e){ return e.date === k; }).forEach(function(e){
-      tags += '<span class="tag exam ' + e.kind + '" style="--c:' + e.s.color + '">' + (e.kind === 'quiz' ? 'مذاكرة ' : 'عملي ') + esc(e.s.name) + '</span>';
-    });
+    var k = iso(d), es = ex.filter(function(e){ return e.date === k; }), w = '<span class="w"></span>';
+    if (es.length) w = es.map(function(e){ return '<button class="w" data-act="subject" data-sid="' + e.s.id + '"><b>' + esc(e.s.name) + '</b><small>' + (isOver(e) ? 'انتهى' : EK[e.kind]) + '</small></button>'; }).join('');
     var study = (D.plan && D.plan[k]) || [];
     if (!study.length) { var nx = ex.filter(function(e){ return e.date > k; })[0]; if (nx) study = [nx.s.id]; }
-    study.forEach(function(sid){ var s = byId[sid]; if (s) tags += '<span class="tag" style="--c:' + s.color + '">دراسة ' + esc(s.name) + '</span>'; });
-    h += '<div class="day' + (k === iso(t) ? ' today' : '') + '"><div class="dn"><span>' + WD[d.getDay()] + '</span>' + num(d.getDate() + '/' + (d.getMonth()+1)) + '</div>' + tags + '</div>';
+    study = study.filter(function(sid){ return byId[sid] && !es.some(function(e){ return e.s.id === sid; }); });
+    var isT = k === iso(t);
+    h += '<div class="dy' + (es.length ? ' ex1' : '') + (es.length && es.every(isOver) ? ' over' : '') + (isT ? ' now' : '') + '"' + (es.length ? ' style="--c:' + es[0].s.color + '"' : '') + '><span class="tr"></span><div class="bd">' + w +
+      '<div class="st">' + study.map(function(sid){ return 'ادرس ' + esc(byId[sid].name); }).join('<br>') + '</div></div>' +
+      '<div class="dt">' + (isT ? 'اليوم' : WD[d.getDay()]) + ' ' + num(d.getDate() + '/' + (d.getMonth()+1)) + '</div></div>';
   }
   return h + '</div>';
 }
